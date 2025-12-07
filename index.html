@@ -1,0 +1,1258 @@
+<!DOCTYPE html> 
+<html lang="id"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title>BYFORT Browser - Super Canggih 2025</title> 
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"> 
+    <!-- Font Awesome for Icons --> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> 
+     
+    <style> 
+        :root { 
+            /* Warna latar belakang dan teks utama kini putih dan hitam */ 
+            --bg-primary: #FFFFFF; /* PUTIH FULL */ 
+            --text-main: #333333; /* Teks hitam atau abu gelap */ 
+            --text-dim: #666666; /* Teks abu-abu lebih terang */ 
+             
+            /* Warna aksen untuk logo dan tombol */ 
+            --accent-main: linear-gradient(135deg, #A855F7 0%, #7C3AED 50%, #6D28D9 100%); /* Ungu elegan */ 
+            --accent-hover: linear-gradient(135deg, #C084FC 0%, #A78BFA 100%); 
+            --accent-glow: rgba(139, 92, 246, 0.5); /* Efek cahaya ungu */ 
+             
+            /* Elemen UI lainnya tetap pada warna netral atau aksen */ 
+            --border-light: #E0E0E0; /* Border abu-abu terang */ 
+            --shadow-light: 0 5px 15px rgba(0, 0, 0, 0.05); /* Bayangan lembut */ 
+            --shadow-deep: 0 10px 30px rgba(0, 0, 0, 0.1); /* Bayangan lebih kuat */ 
+            --glass-bg: rgba(240, 240, 240, 0.7); /* Background transparan ringan */ 
+        } 
+ 
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        } 
+ 
+        html, body { 
+            height: 100vh; 
+            width: 100vw; 
+            overflow: hidden; 
+            background: var(--bg-primary); /* PUTIH FULL */ 
+            font-family: 'Inter', sans-serif; 
+            color: var(--text-main); 
+        } 
+ 
+        /* Tidak ada animasi background karena latar belakang harus putih full */ 
+        body::before { 
+            content: none; 
+        } 
+ 
+        /* BYFORT Header - Fixed Top */ 
+        .byfort-header { 
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            height: 55px; 
+            background: var(--bg-primary); /* PUTIH FULL */ 
+            border-bottom: 1px solid var(--border-light); 
+            display: flex; 
+            align-items: center; 
+            padding: 0 20px; 
+            z-index: 1001; 
+            box-shadow: var(--shadow-light); 
+        } 
+ 
+        /* BYFORT Logo - Kini hanya logo yang berwarna */ 
+        .byfort-logo { 
+            height: 42px; 
+            cursor: pointer; 
+            display: flex; 
+            align-items: center; 
+            gap: 12px; 
+            font-weight: 800; 
+            font-size: 24px; 
+            background: var(--accent-main); /* Logo berwarna */ 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+            position: relative; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+        } 
+ 
+        .byfort-logo:hover { 
+            transform: scale(1.05); 
+            filter: drop-shadow(0 0 15px var(--accent-glow)); /* Glow logo */ 
+        } 
+ 
+        .logo-icon { 
+            width: 36px; 
+            height: 36px; 
+            background: var(--accent-main); /* Icon berwarna */ 
+            border-radius: 12px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-size: 18px; 
+            font-weight: 700; 
+            color: white; /* Warna teks icon putih */ 
+            box-shadow: 0 0 10px var(--accent-glow); 
+        } 
+ 
+        /* Window Controls - Tombol berwarna */ 
+        .window-controls { 
+            display: flex; 
+            gap: 10px; 
+            margin-left: auto; 
+        } 
+ 
+        .win-btn { 
+            width: 14px; 
+            height: 14px; 
+            border-radius: 50%; 
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
+        } 
+ 
+        .win-btn.min { background: #FACC15; } /* Kuning */ 
+        .win-btn.max { background: #22C55E; } /* Hijau */ 
+        .win-btn.close { background: #EF4444; } /* Merah */ 
+ 
+        .win-btn:hover { transform: scale(1.3) translateY(-2px); } 
+ 
+        /* Super Toolbar */ 
+        .super-toolbar { 
+            position: fixed; 
+            top: 55px; 
+            left: 0; 
+            right: 0; 
+            height: 70px; 
+            background: var(--bg-primary); /* PUTIH FULL */ 
+            border-bottom: 1px solid var(--border-light); 
+            display: flex; 
+            align-items: center; 
+            padding: 0 25px; 
+            z-index: 1000; 
+            gap: 15px; 
+            box-shadow: var(--shadow-light); 
+        } 
+ 
+        /* Advanced Tab System */ 
+        .tab-system { 
+            display: flex; 
+            align-items: center; 
+            flex: 1; 
+            min-width: 0; 
+        } 
+ 
+        .tabs-container { 
+            display: flex; 
+            gap: 8px; 
+            flex: 1; 
+            overflow-x: auto; 
+            scrollbar-width: none; 
+            padding-right: 25px; 
+        } 
+ 
+        .tabs-container::-webkit-scrollbar { display: none; } 
+ 
+        .tab-item { 
+            background: #F8F8F8; /* Latar belakang tab tidak aktif (putih muda) */ 
+            border: 1px solid var(--border-light); 
+            border-radius: 16px 16px 4px 4px; 
+            padding: 12px 20px; 
+            cursor: pointer; 
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1); 
+            min-width: 140px; 
+            max-width: 250px; 
+            position: relative; 
+            overflow: hidden; 
+            font-weight: 500; 
+            font-size: 14px; 
+            color: var(--text-main); 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
+        } 
+ 
+        .tab-item:hover { 
+            border-color: rgba(139, 92, 246, 0.3); /* Border ungu saat hover */ 
+            transform: translateY(-3px); 
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1); 
+        } 
+ 
+        .tab-item.active { 
+            background: var(--bg-primary); /* Tab aktif juga putih bersih */ 
+            border-color: var(--border-light); 
+            border-bottom-color: var(--bg-primary); /* Menyamarkan border bawah */ 
+            color: var(--accent-main); /* Teks tab aktif berwarna ungu */ 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1); 
+            transform: translateY(-2px); 
+            font-weight: 600; 
+        } 
+ 
+        .tab-close { 
+            margin-left: 12px; 
+            background: rgba(0, 0, 0, 0.08); /* Tombol close abu-abu gelap transparan */ 
+            border: none; 
+            border-radius: 50%; 
+            width: 20px; 
+            height: 20px; 
+            cursor: pointer; 
+            font-size: 14px; 
+            color: var(--text-main); 
+            opacity: 0.7; 
+            transition: all 0.3s ease; 
+        } 
+ 
+        .tab-item:hover .tab-close { opacity: 1; } 
+        .tab-close:hover { background: rgba(0, 0, 0, 0.15); scale: 1.1; color: var(--accent-main); } 
+ 
+        .new-tab-btn { 
+            background: var(--accent-main); /* Tombol new tab berwarna ungu */ 
+            border: none; 
+            border-radius: 50%; 
+            width: 44px; 
+            height: 44px; 
+            cursor: pointer; 
+            font-size: 20px; 
+            color: white; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            box-shadow: 0 8px 30px var(--accent-glow); 
+            transition: all 0.4s ease; 
+        } 
+ 
+        .new-tab-btn:hover { 
+            transform: scale(1.15) rotate(180deg); 
+            background: var(--accent-hover); 
+            box-shadow: 0 12px 45px var(--accent-glow); 
+        } 
+ 
+        /* Google-Powered Omnibox */ 
+        .omnibox-container { 
+            background: #F8F8F8; /* Latar belakang omnibox putih muda */ 
+            border: 1px solid var(--border-light); 
+            border-radius: 28px; 
+            padding: 12px 24px; 
+            display: flex; 
+            align-items: center; 
+            gap: 16px; 
+            flex: 0 1 600px; 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            position: relative; 
+            overflow: hidden; 
+            box-shadow: var(--shadow-light); 
+        } 
+ 
+        .omnibox-container::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: -100%; 
+            width: 100%; 
+            height: 100%; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent); 
+            transition: left 0.6s; 
+        } 
+ 
+        .omnibox-container:focus-within::before { 
+            left: 100%; 
+            animation: shimmer 1.5s infinite; 
+        } 
+ 
+        @keyframes shimmer { 
+            0% { left: -100%; } 
+            100% { left: 100%; } 
+        } 
+ 
+        .omnibox-container:focus-within { 
+            border-color: var(--accent-main); /* Border ungu saat fokus */ 
+            box-shadow: 0 0 0 4px var(--accent-glow); 
+            transform: scale(1.03); 
+            background: var(--bg-primary); 
+        } 
+ 
+        .nav-icon { 
+            background: var(--accent-main); /* Tombol navigasi berwarna ungu */ 
+            border: none; 
+            border-radius: 10px; 
+            width: 36px; 
+            height: 36px; 
+            cursor: pointer; 
+            color: white; /* Icon putih */ 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: all 0.3s ease; 
+            font-size: 16px; 
+        } 
+ 
+        .nav-icon:hover:not(:disabled) { 
+            background: var(--accent-hover); 
+            color: white; 
+            transform: scale(1.15); 
+        } 
+ 
+        .nav-icon:disabled { 
+            opacity: 0.4; 
+            cursor: not-allowed; 
+            background: #E0E0E0; /* Background abu-abu terang saat disabled */ 
+            color: #A0A0A0; /* Teks abu-abu saat disabled */ 
+        } 
+ 
+        #omnibox { 
+            background: transparent; 
+            border: none; 
+            outline: none; 
+            flex: 1; 
+            color: var(--text-main); 
+            font-size: 15px; 
+            font-weight: 500; 
+            font-family: inherit; 
+        } 
+ 
+        #omnibox::placeholder { 
+            color: var(--text-dim); 
+            font-weight: 400; 
+        } 
+         
+        /* Menu Opsi (Titik Dua / ... ) */ 
+        .options-menu-btn { 
+            background: var(--accent-main); /* Tombol menu berwarna ungu */ 
+            border: none; 
+            border-radius: 10px; 
+            width: 36px; 
+            height: 36px; 
+            cursor: pointer; 
+            color: white; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            transition: all 0.3s ease; 
+            font-size: 16px; 
+            margin-left: 10px; 
+        } 
+ 
+        .options-menu-btn:hover { 
+            background: var(--accent-hover); 
+            transform: scale(1.1); 
+        } 
+ 
+        .options-dropdown { 
+            position: fixed; 
+            top: 125px; /* Di bawah toolbar */ 
+            right: 25px; 
+            background: var(--bg-primary); 
+            border: 1px solid var(--border-light); 
+            border-radius: 10px; 
+            box-shadow: var(--shadow-deep); 
+            z-index: 1002; 
+            min-width: 250px; 
+            padding: 10px 0; 
+            display: none; /* Sembunyikan secara default */ 
+        } 
+ 
+        .options-dropdown.show { 
+            display: block; 
+        } 
+ 
+        .dropdown-item { 
+            display: flex; 
+            align-items: center; 
+            padding: 10px 15px; 
+            gap: 10px; 
+            color: var(--text-main); 
+            text-decoration: none; 
+            cursor: pointer; 
+            transition: background-color 0.2s ease; 
+        } 
+ 
+        .dropdown-item:hover { 
+            background-color: #F0F0F0; 
+            color: var(--accent-main); 
+        } 
+ 
+        .dropdown-item i { 
+            color: var(--text-dim); 
+            width: 20px; 
+            text-align: center; 
+        } 
+ 
+        .dropdown-item:hover i { 
+            color: var(--accent-main); 
+        } 
+ 
+ 
+        /* Content Area - Full Browser */ 
+        .browser-content { 
+            position: fixed; 
+            top: 125px; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background: transparent; /* Konten akan memiliki latar belakang putih dari iframe */ 
+            overflow: hidden; 
+            z-index: 1; 
+        } 
+ 
+        .web-frame { 
+            width: 100%; 
+            height: 100%; 
+            border: none; 
+            display: none; 
+            background: var(--bg-primary); /* Latar belakang frame juga putih */ 
+            border-radius: 0; /* Tidak ada border radius agar full layar */ 
+            box-shadow: none; /* Tidak ada bayangan pada konten utama */ 
+        } 
+ 
+        .web-frame.active { 
+            display: block; 
+        } 
+ 
+        /* Status Hub */ 
+        .status-hub { 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            right: 0; 
+            height: 32px; 
+            background: var(--bg-primary); /* PUTIH FULL */ 
+            border-top: 1px solid var(--border-light); 
+            display: flex; 
+            align-items: center; 
+            padding: 0 25px; 
+            font-size: 13px; 
+            color: var(--text-dim); 
+            z-index: 999; 
+            gap: 20px; 
+            box-shadow: var(--shadow-light); 
+        } 
+ 
+        .status-indicator { 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+        } 
+ 
+        .security-badge { 
+            background: #10B981; /* Hijau solid untuk keamanan */ 
+            color: white; 
+            padding: 4px 12px; 
+            border-radius: 20px; 
+            font-size: 11px; 
+            font-weight: 600; 
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); 
+        } 
+ 
+        /* New Tab Page - BYFORT Style (dengan latar belakang putih) */ 
+        .byfort-landing { 
+            height: 100%; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            text-align: center; 
+            padding: 60px 40px; 
+            background: var(--bg-primary); /* PUTIH FULL */ 
+            border-radius: 0; 
+        } 
+ 
+        .landing-title { 
+            font-size: 72px; 
+            font-weight: 800; 
+            background: var(--accent-main); /* Warna aksen untuk judul */ 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            background-clip: text; 
+            margin-bottom: 20px; 
+            animation: titleGlow 3s ease-in-out infinite alternate; 
+        } 
+ 
+        @keyframes titleGlow { 
+            from { filter: drop-shadow(0 0 20px var(--accent-glow)); } 
+            to { filter: drop-shadow(0 0 30px var(--accent-glow)); } 
+        } 
+ 
+        .landing-search { 
+            width: 100%; 
+            max-width: 650px; 
+            margin: 40px 0; 
+        } 
+ 
+        .landing-search input { 
+            width: 100%; 
+            padding: 24px 32px; 
+            border: none; 
+            border-radius: 50px; 
+            font-size: 20px; 
+            background: #F0F0F0; /* Latar belakang input putih keabu-abuan */ 
+            color: var(--text-main); 
+            text-align: center; 
+            outline: none; 
+            box-shadow: var(--shadow-light); 
+            font-weight: 500; 
+            transition: all 0.4s ease; 
+        } 
+ 
+        .landing-search input:focus { 
+            box-shadow: 0 0 0 4px var(--accent-glow); 
+            transform: scale(1.02); 
+            background: var(--bg-primary); 
+            border: 1px solid var(--accent-main); 
+        } 
+ 
+        .landing-subtitle { 
+            font-size: 18px; 
+            opacity: 0.8; 
+            margin-bottom: 40px; 
+            font-weight: 400; 
+            color: var(--text-dim); 
+        } 
+ 
+        /* Halaman Kustom (Riwayat & Keamanan) */ 
+        .custom-page { 
+            width: 100%; 
+            height: 100%; 
+            background: var(--bg-primary); 
+            color: var(--text-main); 
+            padding: 40px; 
+            overflow-y: auto; 
+            border-radius: 0; /* Pastikan full layar */ 
+        } 
+ 
+        .custom-page h2 { 
+            font-size: 28px; 
+            color: var(--text-main); 
+            margin-bottom: 30px; 
+            border-bottom: 2px solid var(--border-light); 
+            padding-bottom: 15px; 
+        } 
+ 
+        .custom-page ul { 
+            list-style: none; 
+            padding: 0; 
+        } 
+ 
+        .custom-page li { 
+            background: #F8F8F8; 
+            border: 1px solid var(--border-light); 
+            border-radius: 8px; 
+            margin-bottom: 10px; 
+            padding: 15px 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            font-size: 15px; 
+        } 
+ 
+        .custom-page li a { 
+            color: var(--accent-main); 
+            text-decoration: none; 
+            font-weight: 500; 
+        } 
+ 
+        .custom-page li span { 
+            color: var(--text-dim); 
+            font-size: 13px; 
+        } 
+ 
+        .security-settings { 
+            display: flex; 
+            flex-direction: column; 
+            gap: 20px; 
+            max-width: 600px; 
+            margin: 0 auto; 
+        } 
+ 
+        .setting-item { 
+            background: #F8F8F8; 
+            border: 1px solid var(--border-light); 
+            border-radius: 10px; 
+            padding: 20px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        } 
+ 
+        .setting-item h3 { 
+            font-size: 18px; 
+            color: var(--text-main); 
+            margin-bottom: 5px; 
+        } 
+ 
+        .setting-item p { 
+            font-size: 14px; 
+            color: var(--text-dim); 
+        } 
+ 
+        .switch { 
+            position: relative; 
+            display: inline-block; 
+            width: 60px; 
+            height: 34px; 
+        } 
+ 
+        .switch input { 
+            opacity: 0; 
+            width: 0; 
+            height: 0; 
+        } 
+ 
+        .slider { 
+            position: absolute; 
+            cursor: pointer; 
+            top: 0; 
+            left: 0; 
+            right: 0; 
+            bottom: 0; 
+            background-color: #ccc; 
+            -webkit-transition: .4s; 
+            transition: .4s; 
+            border-radius: 34px; 
+        } 
+ 
+        .slider:before { 
+            position: absolute; 
+            content: ""; 
+            height: 26px; 
+            width: 26px; 
+            left: 4px; 
+            bottom: 4px; 
+            background-color: white; 
+            -webkit-transition: .4s; 
+            transition: .4s; 
+            border-radius: 50%; 
+        } 
+ 
+        input:checked + .slider { 
+            background-color: var(--accent-main); 
+        } 
+ 
+        input:focus + .slider { 
+            box-shadow: 0 0 1px var(--accent-main); 
+        } 
+ 
+        input:checked + .slider:before { 
+            -webkit-transform: translateX(26px); 
+            -ms-transform: translateX(26px); 
+            transform: translateX(26px); 
+        } 
+ 
+        /* Responsive */ 
+        @media (max-width: 1024px) { 
+            .omnibox-container { flex: 1 1 auto; } 
+            .tab-item {  
+                min-width: 100px; 
+                font-size: 13px; 
+                padding: 10px 16px; 
+            } 
+        } 
+    </style> 
+</head> 
+<body> 
+    <!-- BYFORT Header --> 
+    <div class="byfort-header"> 
+        <div class="byfort-logo" onclick="goHome()" title="BYFORT Home"> 
+            <div class="logo-icon"><i class="fas fa-bolt"></i></div> 
+            <span>BYFORT</span> 
+        </div> 
+        <div class="window-controls"> 
+            <div class="win-btn min" title="Minimize"></div> 
+            <div class="win-btn max" title="Maximize" onclick="toggleFullscreen()"></div> 
+            <div class="win-btn close" title="Close"></div> 
+        </div> 
+    </div> 
+ 
+    <!-- Super Toolbar --> 
+    <div class="super-toolbar"> 
+        <div class="tab-system"> 
+            <div class="tabs-container" id="tabContainer"> 
+                <div class="tab-item active" data-tab="home"> 
+                    <span>🏠 Home</span> 
+                    <button class="tab-close" onclick="closeTab('home')">×</button> 
+                </div> 
+            </div> 
+            <button class="new-tab-btn" onclick="createTab()" title="New Tab (+)">+</button> 
+        </div> 
+         
+        <div class="omnibox-container"> 
+            <button class="nav-icon" id="backBtn" onclick="navigateBack()" title="Back"><i class="fas fa-arrow-left"></i></button> 
+            <button class="nav-icon" id="forwardBtn" onclick="navigateForward()" title="Forward"><i class="fas fa-arrow-right"></i></button> 
+            <button class="nav-icon" onclick="reloadCurrent()" title="Reload"><i class="fas fa-sync-alt"></i></button> 
+            <input type="text" id="omnibox" placeholder="🔍 Cari dengan Google atau ketik URL... (Ctrl+T = Tab Baru)" value=""> 
+            <button class="options-menu-btn" onclick="toggleOptionsMenu()" title="Opsi Lainnya"><i class="fas fa-ellipsis-v"></i></button> 
+        </div> 
+    </div> 
+ 
+    <!-- Options Dropdown (Titik Dua) --> 
+    <div class="options-dropdown" id="optionsDropdown"> 
+        <div class="dropdown-item" onclick="showHistoryPage()"><i class="fas fa-history"></i> Riwayat Pencarian</div> 
+        <div class="dropdown-item" onclick="showSecurityPage()"><i class="fas fa-shield-alt"></i> Pengaturan Keamanan</div> 
+        <div class="dropdown-item" onclick="toggleDevTools()"><i class="fas fa-wrench"></i> DevTools (Simulasi)</div> 
+        <div class="dropdown-item" onclick="toggleFullscreen()"><i class="fas fa-expand"></i> Mode Layar Penuh</div> 
+    </div> 
+ 
+    <!-- Full Browser Content --> 
+    <div class="browser-content" id="browserContent"> 
+        <div class="web-frame active" id="home"> 
+            <div class="byfort-landing"> 
+                <div class="landing-title">BYFORT</div> 
+                <div class="landing-subtitle">Browser Super Canggih 2025 • Powered by Google</div> 
+                <div class="landing-search"> 
+                    <input type="text" id="homeSearch" placeholder="Cari apa saja dengan Google..." onkeydown="handleHomeSearch(event)"> 
+                </div> 
+                <div style="display: flex; gap: 20px; font-size: 14px; opacity: 0.7; color: var(--text-dim);"> 
+                    <span>🚀 Super Cepat</span> 
+                    <span>🛡️ Privasi Terjamin</span> 
+                    <span>⚡ Google Search</span> 
+                </div> 
+            </div> 
+        </div> 
+    </div> 
+ 
+    <!-- Status Hub --> 
+    <div class="status-hub"> 
+        <div class="status-indicator"> 
+            <span id="statusMsg">BYFORT Super Browser siap 🚀</span> 
+        </div> 
+        <div style="margin-left: auto; display: flex; gap: 15px;"> 
+            <span>📱 Responsive</span> 
+            <span class="security-badge">SECURE</span> 
+            <span>2025 Edition</span> 
+        </div> 
+    </div> 
+ 
+    <script> 
+        // BYFORT Super Browser Engine 
+        let activeTab = 'home'; 
+        let tabCounter = 0; 
+        let tabHistory = {}; // Stores visited URLs for each tab 
+        let searchHistory = []; // Stores search queries 
+        let historyPos = {}; 
+        let devToolsOpen = false; 
+        let securitySystemActive = true; // Default security status 
+ 
+        // Initialize BYFORT 
+        function initByfort() { 
+            tabHistory['home'] = [{url: 'about:byfort-home', title: 'BYFORT Home'}]; 
+            historyPos['home'] = 0; 
+            updateStatus('BYFORT Super Browser v2025 • Google Powered'); 
+            document.getElementById('omnibox').focus(); 
+            // Load Font Awesome icons after init 
+            const link = document.createElement('link'); 
+            link.rel = 'stylesheet'; 
+            link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css'; 
+            document.head.appendChild(link); 
+        } 
+ 
+        // Logo & Home Function 
+        function goHome() { 
+            switchTab('home'); 
+            document.getElementById('omnibox').value = ''; 
+            updateStatus('Selamat datang di BYFORT Home ✨'); 
+        } 
+ 
+        // Super Tab Management 
+        function createTab() { 
+            tabCounter++; 
+            const tabId = `tab${tabCounter}`; 
+             
+            // Create tab UI 
+            const container = document.getElementById('tabContainer'); 
+            const newTab = document.createElement('div'); 
+            newTab.className = 'tab-item'; 
+            newTab.dataset.tab = tabId; 
+            newTab.innerHTML = `<span>Tab Baru</span><button class="tab-close" onclick="closeTab('${tabId}')">×</button>`; 
+            newTab.onclick = (e) => { if (!e.target.closest('.tab-close')) switchTab(tabId); }; 
+            container.insertBefore(newTab, document.querySelector('.new-tab-btn').parentNode); 
+ 
+            // Create frame 
+            const content = document.getElementById('browserContent'); 
+            const frame = document.createElement('div'); 
+            frame.id = tabId; 
+            frame.className = 'web-frame'; 
+            // Start new tabs with Google for better user experience 
+            frame.innerHTML = ` 
+                <iframe src="https://www.google.com/webhp?igu=1" style="width:100%;height:100%;border:none;background:white;"></iframe> 
+            `; 
+            content.appendChild(frame); 
+ 
+            // Init history 
+            tabHistory[tabId] = [{url: 'https://www.google.com', title: 'Google'}]; 
+            searchHistory.push({query: 'Google', timestamp: new Date().toLocaleString()}); 
+            historyPos[tabId] = 0; 
+ 
+            switchTab(tabId); 
+            updateStatus('Tab baru dibuat • Ctrl+W untuk tutup'); 
+        } 
+ 
+        function switchTab(tabId) { 
+            document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active')); 
+            document.querySelectorAll('.web-frame').forEach(f => f.classList.remove('active')); 
+             
+            document.querySelector(`[data-tab="${tabId}"]`).classList.add('active'); 
+            document.getElementById(tabId).classList.add('active'); 
+             
+            activeTab = tabId; 
+            updateOmnibox(tabHistory[tabId][historyPos[tabId]]?.url || ''); 
+            updateNavButtons(); 
+            updateTabTitle(tabId); 
+        } 
+ 
+        function closeTab(tabId) { 
+            const tabEl = document.querySelector(`[data-tab="${tabId}"]`); 
+            const frameEl = document.getElementById(tabId); 
+            if (tabEl && frameEl) { 
+                tabEl.remove(); 
+                frameEl.remove(); 
+                delete tabHistory[tabId]; 
+                delete historyPos[tabId]; 
+                 
+                const tabs = document.querySelectorAll('.tab-item'); 
+                if (tabs.length > 0 && tabId === activeTab) { 
+                    switchTab(tabs[Math.max(0, tabs.length-1)].dataset.tab); 
+                } else if (tabs.length === 0) { 
+                    // Jika tidak ada tab tersisa, buat ulang tab 'home' 
+                    tabHistory['home'] = [{url: 'about:byfort-home', title: 'BYFORT Home'}]; 
+                    historyPos['home'] = 0; 
+                    document.getElementById('browserContent').innerHTML = ` 
+                        <div class="web-frame active" id="home"> 
+                            <div class="byfort-landing"> 
+                                <div class="landing-title">BYFORT</div> 
+                                <div class="landing-subtitle">Browser Super Canggih 2025 • Powered by Google</div> 
+                                <div class="landing-search"> 
+                                    <input type="text" id="homeSearch" placeholder="Cari apa saja dengan Google..." onkeydown="handleHomeSearch(event)"> 
+                                </div> 
+                                <div style="display: flex; gap: 20px; font-size: 14px; opacity: 0.7; color: var(--text-dim);"> 
+                                    <span>🚀 Super Cepat</span> 
+                                    <span>🛡️ Privasi Terjamin</span> 
+                                    <span>⚡ Google Search</span> 
+                                </div> 
+                            </div> 
+                        </div> 
+                    `; 
+                    document.getElementById('tabContainer').innerHTML = ` 
+                        <div class="tab-item active" data-tab="home"> 
+                            <span>🏠 Home</span> 
+                            <button class="tab-close" onclick="closeTab('home')">×</button> 
+                        </div> 
+                    `; 
+                    activeTab = 'home'; 
+                    updateOmnibox(''); 
+                    updateNavButtons(); 
+                    updateStatus('Semua tab ditutup. Kembali ke Home BYFORT.'); 
+                } 
+            } 
+        } 
+ 
+        // Google Search Engine & Navigation 
+        function byfortSearch(query) { 
+            const url = `https://www.google.com/search?q=${encodeURIComponent(query)}&igu=1`; // igu=1 for iframe compatibility 
+            searchHistory.push({query: query, timestamp: new Date().toLocaleString()}); 
+            navigateTo(url, query); // Pass query for title 
+        } 
+ 
+        function navigateTo(url, title = null) { 
+            const frame = document.getElementById(activeTab); 
+            let iframe = frame.querySelector('iframe'); 
+             
+            // If it's a new tab page or a custom page, replace its content with an actual iframe 
+            if (frame.querySelector('.byfort-landing') || frame.querySelector('.custom-page')) { 
+                frame.innerHTML = `<iframe src="" style="width:100%;height:100%;border:none;background:white;"></iframe>`; 
+                iframe = frame.querySelector('iframe'); 
+                iframe.onload = () => updateTabTitle(activeTab); // Set onload handler 
+            } 
+ 
+            if (iframe) { 
+                iframe.src = url; 
+            } else { 
+                frame.innerHTML = `<iframe src="${url}" style="width:100%;height:100%;border:none;background:white;"></iframe>`; 
+            } 
+ 
+            // Update history 
+            const hist = tabHistory[activeTab]; 
+            const entryTitle = title || getDomain(url); 
+            if (hist[historyPos[activeTab]]?.url !== url) { // Use optional chaining for safety 
+                tabHistory[activeTab] = hist.slice(0, historyPos[activeTab] + 1); 
+                tabHistory[activeTab].push({url: url, title: entryTitle}); 
+                historyPos[activeTab] = tabHistory[activeTab].length - 1; 
+            } 
+ 
+            updateOmnibox(url); 
+            updateNavButtons(); 
+            updateTabTitle(activeTab); // Update title immediately 
+            updateStatus(`Memuat: ${getDomain(url)}`); 
+            hideOptionsMenu(); // Sembunyikan menu jika ada 
+        } 
+ 
+        function getDomain(url) { 
+            try { 
+                if (url.startsWith('about:')) { 
+                    if (url === 'about:byfort-home') return 'BYFORT Home'; 
+                    if (url === 'about:history') return 'Riwayat Pencarian'; 
+                    if (url === 'about:security') return 'Pengaturan Keamanan'; 
+                    return 'BYFORT Internal Page'; 
+                } 
+                const parsedUrl = new URL(url.startsWith('http') ? url : 'https://' + url); 
+                return parsedUrl.hostname; 
+            } catch { 
+                return url; 
+            } 
+        } 
+ 
+        // Navigation Controls 
+        function navigateBack() { 
+            if (historyPos[activeTab] > 0) { 
+                historyPos[activeTab]--; 
+                const histEntry = tabHistory[activeTab][historyPos[activeTab]]; 
+                navigateTo(histEntry.url, histEntry.title); 
+            } 
+        } 
+ 
+        function navigateForward() { 
+            if (historyPos[activeTab] < tabHistory[activeTab].length - 1) { 
+                historyPos[activeTab]++; 
+                const histEntry = tabHistory[activeTab][historyPos[activeTab]]; 
+                navigateTo(histEntry.url, histEntry.title); 
+            } 
+        } 
+ 
+        function reloadCurrent() { 
+            const frame = document.getElementById(activeTab); 
+            const iframe = frame.querySelector('iframe'); 
+            if (iframe?.contentWindow) { // Use optional chaining for safety 
+                iframe.contentWindow.location.reload(); 
+                updateStatus('Memuat ulang...'); 
+            } else if (activeTab === 'home') { 
+                 // Re-render home page 
+                 frame.innerHTML = ` 
+                    <div class="byfort-landing"> 
+                        <div class="landing-title">BYFORT</div> 
+                        <div class="landing-subtitle">Browser Super Canggih 2025 • Powered by Google</div> 
+                        <div class="landing-search"> 
+                            <input type="text" id="homeSearch" placeholder="Cari apa saja dengan Google..." onkeydown="handleHomeSearch(event)"> 
+                        </div> 
+                        <div style="display: flex; gap: 20px; font-size: 14px; opacity: 0.7; color: var(--text-dim);"> 
+                            <span>🚀 Super Cepat</span> 
+                            <span>🛡️ Privasi Terjamin</span> 
+                            <span>⚡ Google Search</span> 
+                        </div> 
+                    </div> 
+                `; 
+                 document.getElementById('homeSearch').focus(); 
+                 updateStatus('Halaman Home dimuat ulang.'); 
+            } 
+            hideOptionsMenu(); // Sembunyikan menu jika ada 
+        } 
+ 
+        function updateNavButtons() { 
+            const pos = historyPos[activeTab]; 
+            const len = tabHistory[activeTab]?.length || 0; // Handle undefined length 
+            document.getElementById('backBtn').disabled = pos <= 0; 
+            document.getElementById('forwardBtn').disabled = pos >= len - 1; 
+        } 
+ 
+        function updateOmnibox(url) { 
+            document.getElementById('omnibox').value = url; 
+            updateTabTitle(activeTab); // Update title on omnibox update 
+        } 
+ 
+        function updateTabTitle(tabId) { 
+            const tabElement = document.querySelector(`[data-tab="${tabId}"] span`); 
+            const frame = document.getElementById(tabId); 
+            const iframe = frame.querySelector('iframe'); 
+             
+            let title = 'Tab Baru'; 
+            if (tabHistory[tabId] && tabHistory[tabId][historyPos[tabId]]) { 
+                title = tabHistory[tabId][historyPos[tabId]].title || getDomain(tabHistory[tabId][historyPos[tabId]].url); 
+            } 
+ 
+            if (iframe && iframe.contentDocument && iframe.contentDocument.title) { 
+                 title = iframe.contentDocument.title; 
+                 // Update history entry with actual title 
+                 if (tabHistory[tabId] && tabHistory[tabId][historyPos[tabId]]) { 
+                     tabHistory[tabId][historyPos[tabId]].title = title; 
+                 } 
+            } else if (activeTab === 'home') { 
+                title = 'BYFORT Home'; 
+            } else if (tabId === 'history-page') { 
+                title = 'Riwayat Pencarian'; 
+            } else if (tabId === 'security-page') { 
+                title = 'Pengaturan Keamanan'; 
+            } 
+ 
+            if (tabElement) { 
+                tabElement.textContent = title.length > 15 ? title.substring(0, 12) + '...' : title; 
+            } 
+            document.title = `${title} - BYFORT Browser`; // Update browser window title 
+        } 
+ 
+        function updateStatus(msg) { 
+            document.getElementById('statusMsg').textContent = msg; 
+            setTimeout(() => { 
+                document.getElementById('statusMsg').textContent = `BYFORT Super Browser siap 🚀`; 
+            }, 3000); 
+        } 
+ 
+        // Event Handlers 
+        document.getElementById('omnibox').addEventListener('keydown', function(e) { 
+            if (e.key === 'Enter') { 
+                const query = this.value.trim(); 
+                if (!query) return goHome(); 
+                 
+                let url = query; 
+                if (!url.match(/^https?:\/\//) && !url.includes('.')) { 
+                    byfortSearch(query); // Google Search 
+                } else if (!url.startsWith('http')) { 
+                    url = 'https://' + url; 
+                    navigateTo(url); 
+                } else { 
+                    navigateTo(url); 
+                } 
+            } 
+        }); 
+ 
+        function handleHomeSearch(e) { 
+            if (e.key === 'Enter') { 
+                const query = e.target.value.trim(); 
+                if (!query) return; 
+                byfortSearch(query); 
+            } 
+        } 
+ 
+        // Options Menu 
+        function toggleOptionsMenu() { 
+            document.getElementById('optionsDropdown').classList.toggle('show'); 
+            updateStatus(document.getElementById('optionsDropdown').classList.contains('show') ? 'Menu Opsi Terbuka' : 'Menu Opsi Tertutup'); 
+        } 
+ 
+        function hideOptionsMenu() { 
+            document.getElementById('optionsDropdown').classList.remove('show'); 
+        } 
+ 
+        // Custom Pages (History & Security) 
+        function showHistoryPage() { 
+            const tabId = 'history-page'; 
+            let frame = document.getElementById(tabId); 
+             
+            // Check if tab already exists, if not, create it 
+            if (!document.querySelector(`[data-tab="${tabId}"]`)) { 
+                const container = document.getElementById('tabContainer'); 
+                const newTab = document.createElement('div'); 
+                newTab.className = 'tab-item'; 
+                newTab.dataset.tab = tabId; 
+                newTab.innerHTML = `<span><i class="fas fa-history"></i> Riwayat</span><button class="tab-close" onclick="closeTab('${tabId}')">×</button>`; 
+                newTab.onclick = (e) => { if (!e.target.closest('.tab-close')) switchTab(tabId); }; 
+                container.insertBefore(newTab, document.querySelector('.new-tab-btn').parentNode); 
+ 
+                const content = document.getElementById('browserContent'); 
+                frame = document.createElement('div'); 
+                frame.id = tabId; 
+                frame.className = 'web-frame'; 
+                content.appendChild(frame); 
+                 
+                tabHistory[tabId] = [{url: 'about:history', title: 'Riwayat Pencarian'}]; 
+                historyPos[tabId] = 0; 
+            } 
+ 
+            // Render history content 
+            let historyHtml = ` 
+                <div class="custom-page"> 
+                    <h2><i class="fas fa-history"></i> Riwayat Pencarian BYFORT (Real-time)</h2> 
+                    <p style="margin-bottom: 20px; color: var(--text-dim);">Menampilkan aktivitas pencarian dan navigasi Anda secara real-time.</p> 
+                    <ul> 
+            `; 
+            searchHistory.slice().reverse().forEach(entry => { // Reverse to show latest first 
+                historyHtml += ` 
+                    <li> 
+                        <span>${entry.timestamp}</span> 
+                        <a href="#" onclick="navigateTo('${entry.query.startsWith('http') ? entry.query : 'https://www.google.com/search?q=' + encodeURIComponent(entry.query)}'); return false;"> 
+                            ${entry.query.length > 50 ? entry.query.substring(0, 47) + '...' : entry.query} 
+                        </a> 
+                    </li> 
+                `; 
+            }); 
+            // Also show browsing history for current tab, but simplify 
+            Object.keys(tabHistory).forEach(tab => { 
+                tabHistory[tab].slice().reverse().forEach(entry => { 
+                    if (entry.url !== 'about:byfort-home' && entry.url !== 'about:history' && entry.url !== 'about:security' && !entry.url.includes('google.com/search')) { 
+                         historyHtml += ` 
+                            <li> 
+                                <span>${new Date().toLocaleString()} (Tab ${tab.replace('tab','')})</span> 
+                                <a href="#" onclick="navigateTo('${entry.url}'); return false;"> 
+                                    ${entry.title || getDomain(entry.url)} 
+                                </a> 
+                            </li> 
+                         `; 
+                    } 
+                }); 
+            }); 
+            historyHtml += `</ul></div>`; 
+            frame.innerHTML = historyHtml; 
+             
+            switchTab(tabId); 
+            updateStatus('Melihat Riwayat Pencarian'); 
+            hideOptionsMenu(); 
+        } 
+ 
+        function showSecurityPage() { 
+            const tabId = 'security-page'; 
+            let frame = document.getElementById(tabId); 
+ 
+            // Check if tab already exists, if not, create it 
+            if (!document.querySelector(`[data-tab="${tabId}"]`)) { 
+                const container = document.getElementById('tabContainer'); 
+                const newTab = document.createElement('div'); 
+                newTab.className = 'tab-item'; 
+                newTab.dataset.tab = tabId; 
+                newTab.innerHTML = `<span><i class="fas fa-shield-alt"></i> Keamanan</span><button class="tab-close" onclick="closeTab('${tabId}')">×</button>`; 
+                newTab.onclick = (e) => { if (!e.target.closest('.tab-close')) switchTab(tabId); }; 
+                container.insertBefore(newTab, document.querySelector('.new-tab-btn').parentNode); 
+ 
+                const content = document.getElementById('browserContent'); 
+                frame = document.createElement('div'); 
+                frame.id = tabId; 
+                frame.className = 'web-frame'; 
+                content.appendChild(frame); 
+ 
+                tabHistory[tabId] = [{url: 'about:security', title: 'Pengaturan Keamanan'}]; 
+                historyPos[tabId] = 0; 
+            } 
+ 
+            // Render security content 
+            frame.innerHTML = ` 
+                <div class="custom-page"> 
+                    <h2><i class="fas fa-shield-alt"></i> Pengaturan Keamanan BYFORT</h2> 
+                    <p style="margin-bottom: 30px; color: var(--text-dim);">Kelola fitur keamanan canggih BYFORT Browser untuk penjelajahan yang lebih aman.</p> 
+                     
+                    <div class="security-settings"> 
+                        <div class="setting-item"> 
+                            <div> 
+                                <h3>Sistem Keamanan Penuh</h3> 
+                                <p>Melindungi Anda dari situs berbahaya, pelacak, dan ancaman online lainnya.</p> 
+                            </div> 
+                            <label class="switch"> 
+                                <input type="checkbox" id="fullSecurityToggle" ${securitySystemActive ? 'checked' : ''} onchange="toggleFullSecurity()"> 
+                                <span class="slider"></span> 
+                            </label> 
+                        </div> 
+                         
+                        <div class="setting-item"> 
+                            <div> 
+                                <h3>Blokir Pelacak Pihak Ketiga</h3> 
+                                <p>Mencegah situs web melacak aktivitas Anda di seluruh internet.</p> 
+                            </div> 
+                            <label class="switch"> 
+                                <input type="checkbox" ${securitySystemActive ? '' : 'disabled'} ${securitySystemActive ? 'checked' : ''}> 
+                                <span class="slider"></span> 
+                            </label> 
+                        </div> 
+ 
+                        <div class="setting-item"> 
+                            <div> 
+                                <h3>Peringatan Phishing & Malware</h3> 
+                                <p>Menerima peringatan ketika Anda mengunjungi situs yang berpotensi berbahaya.</p> 
+                            </div> 
+                            <label class="switch"> 
+                                <input type="checkbox" ${securitySystemActive ? '' : 'disabled'} ${securitySystemActive ? 'checked' : ''}> 
+                                <span class="slider"></span> 
+                            </label> 
+                        </div> 
+ 
+                        <div class="setting-item"> 
+                            <div> 
+                                <h3>Mode Penjelajahan Aman (HTTPS)</h3> 
+                                <p>Secara otomatis mengupgrade koneksi ke HTTPS untuk keamanan data yang lebih baik.</p> 
+                            </div> 
+                            <label class="switch"> 
+                                <input type="checkbox" checked disabled> 
+                                <span class="slider"></span> 
+                            </label> 
+                        </div> 
+ 
+                        <button style="background: var(--accent-main); color: white; border: none; padding: 15px 25px; border-radius: 10px; font-size: 16px; cursor: pointer; margin-top: 20px;" onclick="clearSecurityLogs()">Hapus Log Keamanan</button> 
+                    </div> 
+                </div> 
+            `; 
+             
+            switchTab(tabId); 
+            updateStatus('Melihat Pengaturan Keamanan'); 
+            hideOptionsMenu(); 
+        } 
+ 
+        function toggleFullSecurity() { 
+            securitySystemActive = !securitySystemActive; 
+            const toggle = document.getElementById('fullSecurityToggle'); 
+            toggle.checked = securitySystemActive; // Ensure UI matches state 
+ 
+            // Enable/disable other settings based on main security toggle 
+            document.querySelectorAll('.security-settings input[type="checkbox"]:not(#fullSecurityToggle):not([disabled])').forEach(input => { 
+                input.disabled = !securitySystemActive; 
+                if (!securitySystemActive) input.checked = false; // Turn off other settings if main is off 
+                else input.checked = true; // Turn on other settings if main is on 
+            }); 
+             
+            updateStatus(`Sistem Keamanan Penuh: ${securitySystemActive ? 'Aktif' : 'Nonaktif'}`); 
+        } 
+ 
+        function clearSecurityLogs() { 
+            alert('Log keamanan telah berhasil dihapus (simulasi).'); 
+            updateStatus('Log keamanan dihapus.'); 
+        } 
+ 
+ 
+        // Keyboard Shortcuts 
+        document.addEventListener('keydown', (e) => { 
+            if (e.ctrlKey || e.metaKey) { // Ctrl for Windows/Linux, Cmd for Mac 
+                switch(e.key.toLowerCase()) { 
+                    case 't': e.preventDefault(); createTab(); break; 
+                    case 'w': e.preventDefault(); closeTab(activeTab); break; 
+                    case 'r': e.preventDefault(); reloadCurrent(); break; 
+                    case 'h': e.preventDefault(); goHome(); break; 
+                    case 'm': e.preventDefault(); toggleOptionsMenu(); break; // Ctrl+M for menu 
+                } 
+            } 
+            if (e.key === 'F11') toggleFullscreen(); 
+        }); 
+ 
+        // Close options menu when clicking outside 
+        document.addEventListener('click', (event) => { 
+            const dropdown = document.getElementById('optionsDropdown'); 
+            const menuBtn = document.querySelector('.options-menu-btn'); 
+            if (dropdown.classList.contains('show') && !menuBtn.contains(event.target) && !dropdown.contains(event.target)) { 
+                hideOptionsMenu(); 
+            } 
+        }); 
+ 
+ 
+        // Fullscreen API 
+        function toggleFullscreen() { 
+            if (!document.fullscreenElement) { 
+                document.documentElement.requestFullscreen(); 
+                updateStatus('Fullscreen Mode Aktif'); 
+            } else { 
+                document.exitFullscreen(); 
+            } 
+            hideOptionsMenu(); 
+        } 
+ 
+        // DevTools Toggle (Simulasi) 
+        function toggleDevTools() { 
+            devToolsOpen = !devToolsOpen; 
+            updateStatus(devToolsOpen ? 'DevTools Aktif (F12)' : 'DevTools Ditutup'); 
+            console.clear(); 
+            console.log('%cBYFORT DevTools 2025 (Simulasi)', 'font-size: 24px; color: #6D28D9; font-weight: bold;'); 
+            console.log('%cFungsionalitas penuh DevTools memerlukan integrasi mendalam dengan browser engine. Ini adalah simulasi.', 'font-size: 12px; color: #6D28D9;'); 
+            hideOptionsMenu(); 
+        } 
+ 
+        // Auto-init 
+        window.addEventListener('load', initByfort); 
+        window.addEventListener('DOMContentLoaded', () => { 
+            document.getElementById('omnibox').focus(); 
+        }); 
+    </script> 
+</body> 
+</html> 
+
